@@ -213,15 +213,26 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
     }
 
-    sidebarToggleBtn?.addEventListener('click', function() {
-        sidebar.classList.toggle('collapsed');
-        const icon = this.querySelector('.material-icons');
-        if (sidebar.classList.contains('collapsed')) {
-            icon.textContent = 'menu';
-        } else {
-            icon.textContent = 'menu_open';
-        }
+    function updateSidebarToggleState() {
+        if (!sidebarToggleBtn || !sidebar) return;
+        const isCollapsed = sidebar.classList.contains('collapsed');
+        const icon = sidebarToggleBtn.querySelector('.material-icons');
+        if (icon) icon.textContent = isCollapsed ? 'folder' : 'folder_open';
+        sidebarToggleBtn.setAttribute('aria-expanded', String(!isCollapsed));
+        sidebarToggleBtn.setAttribute('aria-label', isCollapsed ? 'Open sidebar tabs' : 'Fold sidebar tabs');
+        sidebarToggleBtn.setAttribute('title', isCollapsed ? 'Open sidebar tabs' : 'Fold sidebar tabs');
+    }
+
+    document.querySelectorAll('.sidebar-nav a[data-page]').forEach(link => {
+        if (!link.getAttribute('title')) link.setAttribute('title', link.textContent.trim());
     });
+
+    sidebarToggleBtn?.addEventListener('click', function() {
+        sidebar?.classList.toggle('collapsed');
+        updateSidebarToggleState();
+    });
+
+    updateSidebarToggleState();
 
     function setMobileSidebar(open) {
         sidebar?.classList.toggle('mobile-open', open);
