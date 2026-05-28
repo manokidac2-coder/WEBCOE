@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | COE Studio</title>
+    <link rel="icon" href="assets/coe-engineering.jpg">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script>
+        window.COE_GOOGLE_CLIENT_ID = localStorage.getItem('coeGoogleClientId') || '';
+    </script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="auth-body portal-auth-body">
+    <main class="auth-page portal-auth-page">
+        <section class="auth-visual portal-auth-hero" aria-label="Araullo University College of Engineering">
+            <div class="portal-dot-grid" aria-hidden="true"></div>
+            <div class="portal-auth-rings" aria-hidden="true"></div>
+            <div class="auth-visual-overlay portal-hero-overlay"></div>
+
+            <div class="auth-visual-copy portal-hero-content">
+                <div class="portal-hero-kicker" aria-hidden="true">
+                    <span></span>
+                    Official COE Student Portal
+                </div>
+
+                <div class="portal-university-lockup">
+                    <div class="portal-crest" aria-hidden="true">
+                        <span class="portal-crest-monogram">AU</span>
+                        <small>1961</small>
+                    </div>
+                    <div>
+                        <strong>Araullo University</strong>
+                        <span>PHINMA Education</span>
+                    </div>
+                </div>
+
+                <div class="portal-title-block">
+                    <span>College of</span>
+                    <h1>Engineering</h1>
+                    <div class="portal-title-rule" aria-hidden="true"></div>
+                    <p>Excellence in engineering education. Innovating solutions. Building the future. Creating impact.</p>
+                </div>
+
+                <div class="auth-credit-card portal-credit-card" aria-label="Activity organizer and website developer">
+                    <div class="auth-credit-row">
+                        <div class="auth-credit-icon organization" aria-hidden="true">
+                            <span class="material-icons">groups</span>
+                        </div>
+                        <div class="auth-credit-copy">
+                            <span>Activity Organizer:</span>
+                            <strong>COE STUDENT COUNCIL</strong>
+                            <small>A.Y. 2025&ndash;2026</small>
+                        </div>
+                    </div>
+                    <div class="auth-credit-divider"></div>
+                    <div class="auth-credit-row">
+                        <div class="auth-credit-icon developer" aria-hidden="true">
+                            <span class="material-icons">code</span>
+                        </div>
+                        <div class="auth-credit-copy">
+                            <span>Website Developed by:</span>
+                            <strong>Emmanuel Gepullano</strong>
+                            <small>Full Stack Developer</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="auth-card portal-login-card" aria-label="Account access">
+            <button type="button" class="portal-theme-btn" id="portal-theme-btn" aria-label="Toggle portal theme">
+                <span class="material-icons">dark_mode</span>
+            </button>
+
+            <div class="portal-card-orbit" aria-hidden="true"></div>
+
+            <header class="auth-header portal-auth-header">
+                <div class="portal-login-mark" aria-hidden="true">
+                    <span class="material-icons">shield_lock</span>
+                </div>
+                <div>
+                    <h1 id="auth-form-title" class="auth-form-title">Welcome Back</h1>
+                    <p id="auth-form-subtitle" class="auth-helper-text">Sign in to continue to your account</p>
+                </div>
+            </header>
+            <p id="auth-message" class="auth-message portal-auth-message" aria-live="polite"></p>
+
+            <form id="auth-login-form" class="auth-form portal-auth-form">
+                <label>
+                    <span>Email or University Email</span>
+                    <div class="input-with-icon portal-input">
+                        <span class="material-icons">mail</span>
+                        <input type="text" id="login-username-input" placeholder="e.g. user@au.edu.ph" autocomplete="username" required>
+                    </div>
+                </label>
+
+                <label>
+                    <span class="portal-label-row">
+                        <span>Password</span>
+                        <a href="#" class="forgot-link" id="forgot-password-link">Forgot Password?</a>
+                    </span>
+                    <div class="input-with-icon portal-input">
+                        <span class="material-icons">lock</span>
+                        <input type="password" id="login-password-input" placeholder="Enter your password" autocomplete="current-password" required>
+                        <button type="button" class="password-toggle" id="login-password-toggle" aria-label="Show password">
+                            <span class="material-icons">visibility</span>
+                        </button>
+                    </div>
+                </label>
+
+                <div class="auth-options portal-login-options">
+                    <label class="portal-remember-check">
+                        <input type="checkbox" id="remember-me">
+                        <span>Remember me</span>
+                    </label>
+                    <span class="portal-secure-chip">
+                        <span class="material-icons">verified_user</span>
+                        Secure Login
+                    </span>
+                </div>
+
+                <button type="submit" class="auth-submit portal-submit">
+                    <span>Sign In</span>
+                    <span class="material-icons">arrow_forward</span>
+                </button>
+
+                <div class="social-login portal-social-login">
+                    <p><span></span>OR CONTINUE WITH<span></span></p>
+                    <div class="social-btns portal-social-btns">
+                        <button type="button" class="social-btn portal-social-btn google-btn" data-provider="google">
+                            <span class="portal-google-mark">G</span>
+                            Google
+                        </button>
+                        <button type="button" class="social-btn portal-social-btn microsoft-btn" data-provider="microsoft">
+                            <span class="portal-microsoft-mark" aria-hidden="true">
+                                <i></i><i></i><i></i><i></i>
+                            </span>
+                            Microsoft
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <form id="auth-register-form" class="auth-form portal-auth-form hidden" hidden>
+                <label>
+                    <span>Full Name</span>
+                    <div class="input-with-icon portal-input">
+                        <span class="material-icons">badge</span>
+                        <input type="text" id="reg-name" placeholder="Juana Dela Cruz" autocomplete="name" required>
+                    </div>
+                </label>
+                <label>
+                    <span>Username</span>
+                    <div class="input-with-icon portal-input">
+                        <span class="material-icons">alternate_email</span>
+                        <input type="text" id="reg-username" placeholder="@juan.coe" autocomplete="username" required>
+                    </div>
+                </label>
+                <label>
+                    <span>University Email</span>
+                    <div class="input-with-icon portal-input">
+                        <span class="material-icons">mail</span>
+                        <input type="email" id="reg-email" placeholder="user@au.edu.ph" autocomplete="email" required>
+                    </div>
+                </label>
+                <label>
+                    <span>Course</span>
+                    <div class="input-with-icon portal-input select-with-icon">
+                        <span class="material-icons">school</span>
+                        <select id="reg-course" required>
+                            <option value="CE">Civil Engineering</option>
+                            <option value="EE">Electrical Engineering</option>
+                        </select>
+                    </div>
+                </label>
+                <label>
+                    <span>Password</span>
+                    <div class="input-with-icon portal-input">
+                        <span class="material-icons">vpn_key</span>
+                        <input type="password" id="reg-password" placeholder="Use 8+ characters" autocomplete="new-password" required>
+                        <button type="button" class="password-toggle" id="reg-password-toggle" aria-label="Show password">
+                            <span class="material-icons">visibility</span>
+                        </button>
+                    </div>
+                </label>
+                <div class="password-strength-wrap portal-password-strength" aria-live="polite">
+                    <div class="password-strength" id="password-strength" data-score="0"></div>
+                    <span id="password-strength-text">Use 8+ characters with letters and numbers.</span>
+                </div>
+                <label>
+                    <span>Confirm Password</span>
+                    <div class="input-with-icon portal-input">
+                        <span class="material-icons">verified_user</span>
+                        <input type="password" id="reg-confirm-password" placeholder="Re-enter password" autocomplete="new-password" required>
+                        <button type="button" class="password-toggle" id="reg-confirm-password-toggle" aria-label="Show password">
+                            <span class="material-icons">visibility</span>
+                        </button>
+                    </div>
+                </label>
+                <label class="checkbox-label auth-save-check portal-save-check">
+                    <input type="checkbox" id="reg-terms" required>
+                    <span>Save this account on this browser.</span>
+                </label>
+                <button type="submit" class="auth-submit portal-submit">
+                    <span>Create Account</span>
+                    <span class="material-icons">person_add</span>
+                </button>
+            </form>
+
+            <footer class="auth-footer portal-auth-footer">
+                <span id="auth-footer-text">Don't have an account?</span>
+                <a href="#" id="auth-toggle-link" class="register-link">Create one</a>
+            </footer>
+
+            <div class="portal-security-grid" aria-label="Security features">
+                <div role="button" tabindex="0" data-security="secure">
+                    <span class="material-icons">shield</span>
+                    <strong>Secure</strong>
+                    <small>Your data is safe</small>
+                </div>
+                <div role="button" tabindex="0" data-security="local">
+                    <span class="material-icons">lock</span>
+                    <strong>Encrypted</strong>
+                    <small>Local access</small>
+                </div>
+                <div role="button" tabindex="0" data-security="roles">
+                    <span class="material-icons">groups</span>
+                    <strong>Role-based</strong>
+                    <small>Access control</small>
+                </div>
+                <div role="button" tabindex="0" data-security="session">
+                    <span class="material-icons">schedule</span>
+                    <strong>Session</strong>
+                    <small>Auto login</small>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="auth.js"></script>
+</body>
+</html>
